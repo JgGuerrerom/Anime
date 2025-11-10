@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demon Slayer - Cazadores de Demonios</title>
+  
+  <!-- Fuentes y librerías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <!-- Enlace al CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <header>
+    <h1>鬼滅の刃</h1>
+    <p>Demon Slayer - Cazadores de Demonios</p>
+    <nav>
+      <button class="nav-btn" data-target="tanjiro"><span>Tanjiro Kamado</span></button>
+      <button class="nav-btn" data-target="nezuko"><span>Nezuko Kamado</span></button>
+      <button class="nav-btn" data-target="zenitsu"><span>Zenitsu Agatsuma</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tanjiro" class="section active">
+      <h2>Tanjiro Kamado - 竈門炭治郎</h2>
+      <model-viewer 
+        src="models/tanjiro.glb" 
+        camera-controls 
+        auto-rotate
+        autoplay
+        shadow-intensity="1"
+        exposure="1.2"
+        ar>
+      </model-viewer>
+      <p>
+        <strong>Tanjiro Kamado</strong> es el protagonista de Demon Slayer. 
+        Un joven amable y determinado que se convirtió en cazador de demonios 
+        para vengar a su familia y encontrar una cura para su hermana Nezuko. 
+        Maestro de la <strong>Respiración del Agua</strong> y portador de la legendaria 
+        <strong>Danza del Dios del Fuego</strong>.
+      </p>
+    </section>
+
+    <section id="nezuko" class="section">
+      <h2>Nezuko Kamado - 竈門禰豆子</h2>
+      <model-viewer 
+        src="models/nezuko.glb" 
+        camera-controls 
+        auto-rotate
+        autoplay
+        shadow-intensity="1"
+        exposure="1.2"
+        ar>
+      </model-viewer>
+      <p>
+        <strong>Nezuko Kamado</strong> es la hermana menor de Tanjiro. 
+        Transformada en demonio tras un ataque brutal, conserva su humanidad 
+        en su corazón. A diferencia de otros demonios, Nezuko protege a los humanos 
+        y lucha junto a su hermano. Su <strong>Arte de Sangre Demoníaca</strong> 
+        puede quemar a otros demonios con llamas rosadas.
+      </p>
+    </section>
+
+    <section id="zenitsu" class="section">
+      <h2>Zenitsu Agatsuma - 我妻善逸</h2>
+      <model-viewer 
+        src="models/zenitsu.glb"
+        camera-controls 
+        auto-rotate 
+        autoplay 
+        animation-name="Animation"
+        ar
+        shadow-intensity="1"
+        exposure="1.2">
+      </model-viewer>
+      <p>
+        <strong>Zenitsu Agatsuma</strong> es un cazador de demonios que aparenta 
+        ser cobarde y ruidoso, pero cuando duerme se convierte en un guerrero 
+        formidable. Maestro de la <strong>Respiración del Trueno</strong>, 
+        especialmente de la primera forma: <strong>Destello del Rayo</strong>, 
+        que ejecuta con una velocidad y precisión incomparables.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Demon Slayer - Kimetsu no Yaiba • Creado por Valentina Sarria y Luna Gaviria</p>
+  </footer>
+
+  <script>
+    // Navegación entre secciones
+    const buttons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.section');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const target = button.getAttribute('data-target');
+        
+        sections.forEach(section => section.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Generar partículas flotantes
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 30;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      
+      const size = Math.random() * 8 + 3;
+      const startX = Math.random() * window.innerWidth;
+      const delay = Math.random() * 8;
+      const duration = Math.random() * 4 + 6;
+      
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${startX}px`;
+      particle.style.bottom = '0';
+      particle.style.animationDelay = `${delay}s`;
+      particle.style.animationDuration = `${duration}s`;
+      
+      const colors = [
+        'rgba(255, 69, 0, 0.6)',
+        'rgba(220, 20, 60, 0.6)',
+        'rgba(0, 206, 209, 0.6)',
+        'rgba(255, 215, 0, 0.6)'
+      ];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+      
+      particlesContainer.appendChild(particle);
+    }
+  </script>
+</body>
+</html>
